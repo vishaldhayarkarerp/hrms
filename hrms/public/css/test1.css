@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
+
+/* Apply Storybook-like styles to all buttons with these Frappe classes */
+button.btn.btn-xs.btn-default {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  border-radius: 3em;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+/* Optional hover effect */
+button.btn.btn-xs.btn-default:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+button.btn.btn-primary.btn-sm.primary-action {
+  display: inline-flex; /* instead of block or inline-block */
+  align-items: center;  /* vertical center */
+  justify-content: center; /* horizontal center */
+  gap: 4px; /* optional spacing if you ever add an icon */
+  cursor: pointer;
+  border: 0;
+  border-radius: 3em;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  height: auto; /* allow flexible height */
+  text-align: center;
+}
+
+/* Hover effect */
+button.btn.btn-primary.btn-sm.primary-action:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+button.btn.btn-secondary.btn-sm.btn-default{
+  display: inline-flex; /* instead of block or inline-block */
+  align-items: center;  /* vertical center */
+  justify-content: center; /* horizontal center */
+  gap: 4px; /* optional spacing if you ever add an icon */
+  cursor: pointer;
+  border: 0;
+  border-radius: 3em;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  height: auto; /* allow flexible height */
+  text-align: center;
+}
+
+/* Hover effect */
+button.btn.btn-secondary.btn-sm.btn-default:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+button.btn.btn-attach.btn-sm.btn-default{
+  display: inline-flex; /* instead of block or inline-block */
+  align-items: center;  /* vertical center */
+  justify-content: center; /* horizontal center */
+  gap: 4px; /* optional spacing if you ever add an icon */
+  cursor: pointer;
+  border: 0;
+  border-radius: 3em;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  height: auto; /* allow flexible height */
+  text-align: center;
+}
+
+/* Hover effect */
+button.btn.btn-attach.btn-sm.btn-default:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+/* Style the entire Frappe header/navbar */
+header.navbar.navbar-expand {
+  background: #2D68C4;
+  color: white;
+  padding: 10px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  border-bottom: 2px solid #2D68C4;
+}
+
+/* Style breadcrumb links */
+#navbar-breadcrumbs a {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 5px 10px;
+  transition: background-color 0.3s, color 0.3s;
+  border-radius: 6px;
+}
+
+#navbar-breadcrumbs a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #eaeaff;
+}
+
+/* Style search input */
+#navbar-search {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+#navbar-search::placeholder {
+  color: #ddd;
+}
+
+/* Search icon */
+.search-icon svg {
+  fill: #fff;
+}
+
+/* Notification / User / Help buttons */
+.navbar-nav .nav-link,
+.navbar-nav .dropdown-item {
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar-nav .dropdown-item:hover,
+.navbar-nav .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #eaeaff;
+}
+
+/* Dropdown background */
+.dropdown-menu {
+  background-color: #2D68C4;
+  border: none;
+  border-radius: 8px;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #443bba;
+}
+
+/* Avatar circle */
+.avatar-frame.standard-image {
+  background-color: #6c63ff !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+use[href="#icon-search"] {
+  display: none;
+}
+
+/* Global font settings */
+body, html {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
+  font-size: 14px;
+  color: #2e2e2e; /* Optional text color */
+}
+
+/* Labels */
+label,
+.control-label,
+.form-label,
+.grid-heading,
+.section-head {
+  font-size: 13px !important;
+  font-weight: 500;
+  color: #444;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
+}
+
+/* Inputs, textareas, selects */
+input, textarea, select {
+  font-size: 14px !important;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif !important;
+}
+
+/* Form titles and headers */
+.page-title,
+.form-section .section-title {
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
+}
+
+/* Table header (like in child tables) */
+table th {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif;
+}
+
+/* Button font */
+button, .btn {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', sans-serif !important;
+  font-size: 13px;
+}
+
+/* Colorful Theme for ERPNext */
+body {
+    background: #c2eaff !important;
+}
+
+.container.page-body {
+    background-color: #c2eaff; /* Light blue */
+}
+
+div.page-head.flex{
+    background-color: #c2eaff; /* Light blue */
+}
+
+.content.page-container {
+    background-color: #c2eaff; /* Light blue */
+}
+
+.layout-main-section.frappe-card {
+    background-color: #c2eaff; /* Light blue */
+}
+
+.page-form.flex {
+    background-color: #c2eaff; /* Light blue */
+}
+
+button.btn.btn-default.filter-button {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+/* Optional hover effect */
+button.btn.btn-default.filter-button:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+button.btn.btn-default.filter-x-button {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+/* Optional hover effect */
+button.btn.btn-default.filter-x-button:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+button.btn.btn-default.btn-sm.sort-selector-button {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+/* Optional hover effect */
+button.btn.btn-default.btn-sm.sort-selector-button:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+button.btn.btn-default.btn-sm.btn-order {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  font-weight: 700;
+  line-height: 1;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 11px 20px;
+  font-size: 14px;
+  background-color: #2D68C4;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+button.btn.btn-default.btn-sm.btn-order:hover {
+  background-color: #147ddc;
+  transform: scale(1.05);
+}
+
+/* Form containers */
+.form-page{
+    background-color: #c2eaff !important; /* Light blue */
+}
+
+.grid-heading-row {
+  color: white;
+  background-color: #45bdf0 !important; /* Light blue */
+}

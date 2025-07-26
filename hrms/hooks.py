@@ -5,6 +5,8 @@ app_description = "HRMS"
 app_email = "abc@gmail.com"
 app_license = "mit"
 
+app_include_css = "/assets/hrms/css/output.css"
+
 # Apps
 # ------------------
 

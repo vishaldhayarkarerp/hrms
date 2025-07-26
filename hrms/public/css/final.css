@@ -1,0 +1,210 @@
+/* Import Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* Import Button.css (assuming it's a relative path; adjust as needed) */
+@import "../components/buttons/Button.css";
+
+/* Custom properties for light and dark themes */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/* Global styles */
+@layer base {
+  body, html {
+    @apply font-inter text-sm text-[hsl(var(--foreground))] bg-[hsl(var(--background))] leading-normal;
+  }
+
+  /* Hide number input spinners */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Scrollbar hiding */
+@layer utilities {
+  .scrollbar-hide {
+    @apply overflow-auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    -ms-overflow-style: none; /* IE & Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .no-scrollbar {
+    @apply overflow-auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Font utilities */
+  .font-nunito-sans {
+    font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+/* SVG primary filter (custom CSS as Tailwind doesn't support complex filters) */
+.svg-primary {
+  filter: brightness(0) saturate(100%) invert(51%) sepia(99%) saturate(4491%) hue-rotate(187deg) brightness(98%) contrast(96%);
+}
+
+/* Score card styles */
+.score-card {
+  @apply relative border border-gray-300;
+}
+
+.score-card::after {
+  content: "";
+  @apply absolute top-1/2 -right-[6.5px] -translate-y-1/2 w-3 h-3 bg-white border-r border-b border-gray-300 rotate-[-45deg];
+}
+
+/* Button styles */
+.btn-xs.btn-default,
+.btn-primary.btn-sm.primary-action,
+.btn-secondary.btn-sm.btn-default,
+.btn-attach.btn-sm.btn-default,
+.btn-default.filter-button,
+.btn-default.filter-x-button,
+.btn-default.btn-sm.sort-selector-button,
+.btn-default.btn-sm.btn-order {
+  @apply inline-flex items-center justify-center gap-1 cursor-pointer border-0 rounded-full font-bold leading-tight font-nunito-sans py-3 px-5 text-sm bg-blue-600 text-white transition-transform duration-200 ease-in-out hover:bg-blue-500 hover:scale-105;
+}
+
+/* Navbar styles */
+.navbar.navbar-expand {
+  @apply bg-blue-600 text-white py-2.5 px-5 shadow-lg font-nunito-sans border-b-2 border-blue-600 flex items-center;
+}
+
+/* Override .collapse for navbar to ensure visibility */
+.navbar.navbar-expand.collapse {
+  @apply !visible;
+}
+
+/* Breadcrumb links */
+#navbar-breadcrumbs a {
+  @apply text-white font-semibold text-sm py-1 px-2.5 transition-colors duration-300 rounded-md hover:bg-white/15 hover:text-blue-100;
+}
+
+/* Search input */
+#navbar-search {
+  @apply block bg-white/10 border-none text-white py-1.5 px-3 text-sm rounded-md placeholder-gray-300 w-48 focus:outline-none focus:ring-2 focus:ring-blue-400 !visible;
+}
+
+/* Ensure search bar is visible even if parent has .collapse */
+.navbar .collapse #navbar-search {
+  @apply !visible;
+}
+
+/* Search icon */
+.search-icon svg {
+  @apply fill-white;
+}
+
+/* Notification / User / Help buttons */
+.navbar-nav .nav-link,
+.navbar-nav .dropdown-item {
+  @apply text-white font-semibold transition-colors duration-300 hover:bg-white/10 hover:text-blue-100;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  @apply bg-blue-600 border-none rounded-lg;
+}
+
+.dropdown-menu .dropdown-item {
+  @apply text-white hover:bg-blue-700;
+}
+
+/* Avatar circle */
+.avatar-frame.standard-image {
+  @apply !bg-indigo-500 !text-white font-bold;
+}
+
+/* Hide search icon */
+use[href="#icon-search"] {
+  @apply hidden;
+}
+
+/* Labels */
+label,
+.control-label,
+.form-label,
+.grid-heading,
+.section-head {
+  @apply !text-xs font-medium text-gray-700 font-inter;
+}
+
+/* Inputs, textareas, selects */
+input, textarea, select {
+  @apply !text-sm font-inter;
+}
+
+/* Form titles and headers */
+.page-title,
+.form-section .section-title {
+  @apply text-lg font-semibold font-inter;
+}
+
+/* Table header */
+table th {
+  @apply text-xs font-medium font-inter;
+}
+
+/* Button font */
+button, .btn {
+  @apply !font-inter !text-xs;
+}
+
+/* Colorful Theme */
+body,
+.container.page-body,
+div.page-head.flex,
+.content.page-container,
+.layout-main-section.frappe-card,
+.form-page,
+.grid-heading-row {
+  @apply !bg-blue-100;
+}
+
+.grid-heading-row {
+  @apply text-white !bg-blue-400;
+}
