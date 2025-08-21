@@ -1,0 +1,390 @@
+/* Import Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* ================================================================================
+  Restaurant Theme - Custom Properties (Color Palette)
+================================================================================
+*/
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    
+    /* Restaurant theme colors */
+    --restaurant-red: #DC2626; /* Vibrant red for buttons and accents */
+    --restaurant-red-dark: #B91C1C; /* Darker red for hover states */
+    --restaurant-orange: #EA580C; /* Warm orange accent */
+    --restaurant-yellow: #D97706; /* Golden yellow for highlights */
+    --restaurant-text-light: #FFFFFF;
+    --restaurant-text-dark: #1F2937; /* Dark gray for body text */
+    --restaurant-background-light: #FEF2F2; /* Very light red/pink for page background */
+    --restaurant-border-color: #FCA5A5;
+
+    /* Frappe compatible variables */
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+  }
+}
+
+
+/* ================================================================================
+  Global Styles & Resets
+================================================================================
+*/
+@layer base {
+  body, html {
+    @apply text-sm text-gray-800 leading-normal;
+  }
+
+  /* Hide number input spinners */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+
+@layer utilities {
+  .scrollbar-hide {
+    @apply overflow-auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    -ms-overflow-style: none; /* IE & Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+/* ================================================================================
+  Main Navbar (Styled with the Restaurant Red Theme)
+================================================================================
+*/
+.navbar.navbar-expand {
+  @apply bg-red-600 text-white py-2.5 px-5 shadow-lg border-b-2 border-red-700 flex items-center;
+}
+
+/* Ensure navbar is always visible */
+.navbar.navbar-expand.collapse {
+  @apply !visible;
+}
+
+/* Breadcrumb links */
+#navbar-breadcrumbs a {
+  @apply text-white text-sm py-1 px-2.5 transition-colors duration-300 rounded-md hover:bg-black/15;
+}
+
+/* Search input */
+#navbar-search {
+  @apply block bg-white/15 border-none text-white py-1.5 px-3 text-sm rounded-md placeholder-gray-200 w-48 focus:outline-none focus:ring-2 focus:ring-white/50 !visible;
+}
+
+/* Search icon */
+.search-icon svg {
+  @apply fill-white invisible;
+}
+
+/* Notification / User / Help buttons */
+.navbar-nav .nav-link {
+  @apply text-white transition-colors duration-300 hover:bg-black/15;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  @apply bg-red-600 text-white border-none rounded-lg;
+}
+.dropdown-menu .dropdown-item {
+  @apply text-white hover:!bg-red-700 font-medium;
+}
+
+/* Avatar circle */
+.avatar-frame.standard-image {
+  @apply !bg-red-800 !text-white font-bold;
+}
+
+/* ================================================================================
+  Buttons & Actions (Restaurant Red Theme)
+================================================================================
+*/
+
+.btn-primary {
+  @apply bg-red-600 text-white hover:bg-red-700 active:bg-red-700 
+  focus-visible:ring-red-600 disabled:bg-gray-300 disabled:text-gray-500 
+  transition-all duration-300 shadow-md hover:shadow-lg;
+}
+
+/* Default / Icon Buttons */
+.btn-xs.btn-default,
+.btn-default.filter-button,
+.btn-default.sort-selector-button,
+.btn-default.btn-order,
+.btn-default.filter-x-button,
+.btn.btn-default.icon-btn {
+  @apply bg-red-600 text-white hover:bg-red-700 active:bg-red-700 
+  focus-visible:ring-red-600 disabled:bg-gray-300 disabled:text-gray-500
+  transition-all duration-300 shadow-sm hover:shadow-md;
+}
+
+/* Secondary / Danger Buttons (Delete, Cancel) - Enhanced red for restaurant theme */
+.btn-secondary,
+.btn-danger {
+  @apply bg-red-800 text-white hover:bg-red-900 active:bg-red-900
+  focus-visible:ring-red-800 disabled:bg-red-300 disabled:text-white
+  transition-all duration-300 shadow-md hover:shadow-lg;
+}
+
+
+/* ================================================================================
+  Background Images with Animation + Overlay
+================================================================================ */
+#body {
+  margin: 0;
+  min-height: 100vh;
+  height: auto;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  animation: backgroundSlideshow 15s infinite ease-in-out;
+  transition: background-image 1s ease-in-out;
+  position: relative;
+}
+
+/* Overlay for readability (sits above background, below content) */
+body::before {
+  content: '';
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* dark overlay */
+  z-index: 0; /* now above the background */
+  pointer-events: none;
+}
+
+.page-container {
+  background: transparent !important;
+  position: relative; /* ensures content is above overlay */
+}
+
+.page-head {
+  background: transparent !important;
+  z-index: 1;
+}
+
+/* Keyframes for switching background images */
+@keyframes backgroundSlideshow {
+  0%   { background-image: url('../images/restaurant-bg-1.jpg'); }
+  33%  { background-image: url('../images/restaurant-bg-2.jpg'); }
+  66%  { background-image: url('../images/restaurant-bg-3.jpg'); }
+  100% { background-image: url('../images/restaurant-bg-1.jpg'); }
+}
+
+
+/* ================================================================================
+  Restaurant Theme UI Elements
+================================================================================
+*/
+
+.desk-sidebar-item .sidebar-menu {
+  @apply bg-white/90 backdrop-blur-sm rounded-lg shadow-md;
+}
+
+.form-sidebar li {
+  @apply text-gray-800;
+}
+
+.disabled a {
+  @apply text-gray-400;
+  color: #9CA3AF !important;
+}
+
+.form-tabs-list {
+  @apply bg-red-600 shadow-sm backdrop-blur-sm;
+}
+
+.nav-link {
+  @apply !text-white transition-all duration-300;
+}
+
+.badge-link {
+  @apply text-red-600 hover:text-red-700 active:bg-red-700 
+  transition-all duration-300;
+}
+
+.desk-sidebar-item {
+  background: rgba(220, 38, 38, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================================================================
+  Enhanced Restaurant Theme Elements
+================================================================================
+*/
+
+/* Set a light background for the main content area with transparency */
+.form-page,
+.layout-main-section,
+.list-view-layout {
+  @apply rounded-lg shadow-md;
+ 
+}
+
+/* Labels and Headings */
+label,
+.control-label,
+.form-label,
+.section-head,
+.grid-heading {
+  @apply text-xs font-medium text-gray-800 font-semibold;
+}
+
+/* Inputs, Textareas, Selects with restaurant theme */
+input, textarea, select {
+  @apply !text-sm border-red-300 focus:border-red-600 
+  focus:ring-red-200 transition-all duration-300;
+}
+
+/* Page Titles */
+.page-title,
+.form-section .section-title {
+  @apply text-lg text-gray-800 font-bold;
+}
+
+/* Child Table / Grid Header Row */
+.grid-heading-row {
+  @apply bg-red-600 text-white py-2.5 px-5 shadow-sm border-b-2 border-red-700;
+}
+.grid-heading-row .grid-heading {
+  @apply !text-white font-semibold;
+}
+
+/* Table and List Row Hover Effect */
+.level.list-row:hover,
+.grid-row:hover {
+  @apply !bg-red-400 ;
+}
+.level.list-row span:hover,
+.grid-row span :hover {
+  @apply !text-white;
+}
+/* Custom "Add Row" button style */
+.btn-xs.btn-secondary.grid-add-row {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap 
+         rounded-md transition-colors 
+         focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 
+         disabled:pointer-events-none disabled:opacity-50 
+         text-xs text-red-600
+         dark:focus-visible:ring-zinc-300
+         w-fit h-[30px] font-medium
+         hover:bg-red-50;
+}
+
+.btn-xs.btn-secondary.grid-add-row svg {
+  @apply pointer-events-none size-4 shrink-0;
+}
+
+/* Ensure .collapse is always visible (Frappe compatibility) */
+.collapse {
+  visibility: visible !important;
+}
+
+/* ================================================================================
+  Restaurant Theme Cards and Panels
+================================================================================
+*/
+
+.card,
+.panel,
+.widget {
+  backdrop-filter: blur(10px);
+  border: 1px solid #FCA5A5;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover,
+.panel:hover,
+.widget:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Form sections with glass morphism effect */
+.form-section {
+  border-radius: 8px;
+  border: 1px solid #FCA5A5;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Status indicators with restaurant colors */
+.indicator.red {
+  background-color: #DC2626 !important;
+}
+
+.indicator.orange {
+  background-color: #EA580C !important;
+}
+
+.indicator.yellow {
+  background-color: #D97706 !important;
+}
+
+/* ================================================================================
+  Loading and Animation Enhancements
+================================================================================
+*/
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading spinner with restaurant colors */
+.loading-indicator {
+  border-color: #DC2626 transparent #DC2626 transparent;
+}
+
+/* ================================================================================
+  Mobile Responsive Adjustments
+================================================================================
+*/
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll !important;
+  }
+  
+  .form-page,
+  .layout-main-section,
+  .list-view-layout {
+    @apply rounded-md;
+  }
+}
+
+.sidebar-item-label {
+  @apply text-white font-medium;
+}
+
+.page-head h3 {
+  @apply text-white ;
+}
+
+.layout-side-section {
+  @apply !bg-white/85 backdrop-blur-sm rounded-lg shadow-md items-center ;
+}
+
+.disabled a {
+  @apply text-white;
+  color: #fff !important;
+}

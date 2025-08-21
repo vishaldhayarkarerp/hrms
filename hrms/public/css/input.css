@@ -4,42 +4,39 @@
 @tailwind utilities;
 
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-/* Import Button.css (assuming it's a relative path; adjust as needed) */
-@import "../components/buttons/Button.css";
-
-/* Custom properties for light and dark themes */
+/* ================================================================================
+  ZHEP Agriculture Theme - Custom Properties (Color Palette)
+================================================================================
+*/
 @layer base {
   :root {
     --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* Inspired by the ZHEP International image */
+    --zhep-green: #2E8540; /* Vibrant green from the navbar */
+    --zhep-green-dark: #246B33; /* For hover states */
+    --zhep-blue: #0A2F5B; /* Dark blue from the top bar */
+    --zhep-text-light: #FFFFFF;
+    --zhep-text-dark: #2D3748; /* A dark gray for body text */
+    --zhep-background-light: #F7FAFC; /* A very light gray for page background */
+    --zhep-border-color: #E2E8F0;
+
+    /* Frappe compatible variables */
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
   }
 
-  .dark {
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
 }
 
-/* Global styles */
+/* ================================================================================
+  Global Styles & Resets
+================================================================================
+*/
 @layer base {
   body, html {
-    @apply font-inter text-sm text-[hsl(var(--foreground))] bg-[hsl(var(--background))] leading-normal;
+    @apply  text-sm  text-[var(--zhep-text-dark)] leading-normal;
   }
 
   /* Hide number input spinners */
@@ -48,13 +45,15 @@
     -webkit-appearance: none;
     margin: 0;
   }
-
   input[type="number"] {
     -moz-appearance: textfield;
   }
 }
 
-/* Scrollbar hiding */
+/* ================================================================================
+  Utilities
+================================================================================
+*/
 @layer utilities {
   .scrollbar-hide {
     @apply overflow-auto;
@@ -64,151 +63,250 @@
     -ms-overflow-style: none; /* IE & Edge */
     scrollbar-width: none; /* Firefox */
   }
-
-  .no-scrollbar {
-    @apply overflow-auto;
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  /* Font utilities */
-  .font-nunito-sans {
-    font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  }
-
-  .font-inter {
-    font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  }
 }
 
-/* SVG primary filter (custom CSS as Tailwind doesn't support complex filters) */
-.svg-primary {
-  filter: brightness(0) saturate(100%) invert(51%) sepia(99%) saturate(4491%) hue-rotate(187deg) brightness(98%) contrast(96%);
-}
-
-/* Score card styles */
-.score-card {
-  @apply relative border border-gray-300;
-}
-
-.score-card::after {
-  content: "";
-  @apply absolute top-1/2 -right-[6.5px] -translate-y-1/2 w-3 h-3 bg-white border-r border-b border-gray-300 rotate-[-45deg];
-}
-
-/* Button styles */
-.btn-xs.btn-default,
-.btn-primary.btn-sm.primary-action,
-.btn-secondary.btn-sm.btn-default,
-.btn-attach.btn-sm.btn-default,
-.btn-default.filter-button,
-.btn-default.filter-x-button,
-.btn-default.btn-sm.sort-selector-button,
-.btn-default.btn-sm.btn-order {
-  @apply inline-flex items-center justify-center gap-1 cursor-pointer border-0 rounded-full font-bold leading-tight font-nunito-sans py-3 px-5 text-sm bg-blue-600 text-white transition-transform duration-200 ease-in-out hover:bg-blue-500 hover:scale-105;
-}
-
-/* Navbar styles */
+/* ================================================================================
+  Main Navbar (Styled with the Green Theme)
+================================================================================
+*/
 .navbar.navbar-expand {
-  @apply bg-blue-600 text-white py-2.5 px-5 shadow-lg font-nunito-sans border-b-2 border-blue-600 flex items-center;
+  @apply bg-[var(--zhep-green)] text-[var(--zhep-text-light)] py-2.5 px-5 shadow-lg  border-b-2 border-[var(--zhep-green-dark)] flex items-center;
 }
 
-/* Override .collapse for navbar to ensure visibility */
+/* Ensure navbar is always visible */
 .navbar.navbar-expand.collapse {
   @apply !visible;
 }
 
 /* Breadcrumb links */
 #navbar-breadcrumbs a {
-  @apply text-white font-semibold text-sm py-1 px-2.5 transition-colors duration-300 rounded-md hover:bg-white/15 hover:text-blue-100;
+  @apply text-[var(--zhep-text-light)]  text-sm py-1 px-2.5 transition-colors duration-300 rounded-md hover:bg-black/15;
 }
 
 /* Search input */
 #navbar-search {
-  @apply block bg-white/10 border-none text-white py-1.5 px-3 text-sm rounded-md placeholder-gray-300 w-48 focus:outline-none focus:ring-2 focus:ring-blue-400 !visible;
-}
-
-/* Ensure search bar is visible even if parent has .collapse */
-.navbar .collapse #navbar-search {
-  @apply !visible;
+  @apply block bg-white/15 border-none text-white py-1.5 px-3 text-sm rounded-md placeholder-gray-200 w-48 focus:outline-none focus:ring-2 focus:ring-white/50 !visible;
 }
 
 /* Search icon */
 .search-icon svg {
-  @apply fill-white;
+  @apply fill-white invisible;
 }
 
 /* Notification / User / Help buttons */
-.navbar-nav .nav-link,
-.navbar-nav .dropdown-item {
-  @apply text-white font-semibold transition-colors duration-300 hover:bg-white/10 hover:text-blue-100;
+.navbar-nav .nav-link {
+  @apply text-white  transition-colors duration-300 hover:bg-black/15;
 }
 
 /* Dropdown menu */
 .dropdown-menu {
-  @apply bg-blue-600 border-none rounded-lg;
+  @apply bg-[var(--zhep-green)] text-[var(--zhep-text-light)] border-none rounded-lg;
 }
-
 .dropdown-menu .dropdown-item {
-  @apply text-white hover:bg-blue-700;
+  @apply text-white hover:!bg-[var(--zhep-green-dark)];
 }
 
 /* Avatar circle */
 .avatar-frame.standard-image {
-  @apply !bg-indigo-500 !text-white font-bold;
+  @apply !bg-green-800 !text-white font-bold;
 }
 
-/* Hide search icon */
-use[href="#icon-search"] {
-  @apply hidden;
+  /* Buttons & Actions */
+
+.btn-primary {
+   @apply bg-[var(--zhep-green)] text-[var(--zhep-text-light)] hover:bg-[var(--zhep-green-dark)] active:bg-[var(--zhep-green-dark)] 
+  focus-visible:ring-[var(--zhep-green)] disabled:bg-gray-300 disabled:text-gray-500;
 }
 
-/* Labels */
+/* Default / Icon Buttons */
+.btn-xs.btn-default,
+.btn-default.filter-button,
+.btn-default.sort-selector-button,
+.btn-default.btn-order,
+.btn-default.filter-x-button,
+.btn.btn-default.icon-btn {
+   @apply bg-[var(--zhep-green)] text-[var(--zhep-text-light)] hover:bg-[var(--zhep-green-dark)] active:bg-[var(--zhep-green-dark)] 
+  focus-visible:ring-[var(--zhep-green)] disabled:bg-gray-300 disabled:text-gray-500;
+}
+
+/* Secondary / Danger Buttons (Delete, Cancel) - Kept red for user safety */
+.btn-secondary,
+.btn-danger {
+  @apply bg-[#E5484D] text-[#FFFFFF] hover:bg-[#DC3E42] active:bg-[#DC3E42]
+  focus-visible:ring-[#E5484D]  disabled:bg-[#EB8E90] disabled:text-[#FFFFFF];
+}
+
+
+.form-page,
+.layout-main-section,
+.list-view-layout {
+  @apply rounded-lg shadow-md;
+  margin: 10px;
+}
+
+/* Labels and Headings */
 label,
 .control-label,
 .form-label,
-.grid-heading,
-.section-head {
-  @apply !text-xs font-medium text-gray-700 font-inter;
+.section-head,
+.grid-heading {
+  @apply text-xs font-medium text-gray-700 ;
 }
 
-/* Inputs, textareas, selects */
+/* Inputs, Textareas, Selects */
 input, textarea, select {
-  @apply !text-sm font-inter;
+  @apply !text-sm ;
 }
 
-/* Form titles and headers */
+/* Page Titles */
 .page-title,
 .form-section .section-title {
-  @apply text-lg font-semibold font-inter;
+  @apply text-lg  text-[var(--zhep-text-dark)];
 }
 
-/* Table header */
-table th {
-  @apply text-xs font-medium font-inter;
-}
-
-/* Button font */
-button, .btn {
-  @apply !font-inter !text-xs;
-}
-
-/* Colorful Theme */
-body,
-.container.page-body,
-div.page-head.flex,
-.content.page-container,
-.layout-main-section.frappe-card,
-.form-page,
+/* Child Table / Grid Header Row */
 .grid-heading-row {
-  @apply !bg-blue-100;
+   @apply bg-[var(--zhep-green)] text-[var(--zhep-text-light)] py-2.5 px-5 shadow-sm border-b-2 border-[var(--zhep-green-dark)] ;
+}
+.grid-heading-row .grid-heading {
+  @apply !text-white;
 }
 
-.grid-heading-row {
-  @apply text-white !bg-sky-500;
+/* Table and List Row Hover Effect */
+.level.list-row:hover,
+.grid-row:hover {
+  @apply !bg-[#94D697];
 }
 
+/* Custom "Add Row" button style */
+.btn-xs.btn-secondary.grid-add-row {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap 
+         rounded-md transition-colors 
+         focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 
+         disabled:pointer-events-none disabled:opacity-50 
+         text-xs  text-[var(--zhep-green)]
+         dark:focus-visible:ring-zinc-300
+         w-fit h-[30px] font-medium;
+}
+
+.btn-xs.btn-secondary.grid-add-row svg {
+  @apply pointer-events-none size-4 shrink-0;
+}
+
+/* Ensure .collapse is always visible (Frappe compatibility) */
 .collapse {
   visibility: visible !important;
+}
+
+
+body {
+   background: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') !important;
+   background-size: cover !important;
+   background-position: center !important;
+   background-attachment: fixed !important;
+}
+
+.page-container{
+     background: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') !important;
+   background-size: cover !important;
+   background-position: center !important;
+   background-attachment: fixed !important;
+}
+
+.page-head{
+  background: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') !important;
+   background-size: cover !important;
+   background-position: center !important;
+   background-attachment: fixed !important;
+}
+
+.desk-sidebar-item .sidebar-menu
+{
+  @apply bg-white;
+}
+
+/* .form-sidebar li{
+  @apply text-white;
+} */
+
+.disabled a {
+  @apply text-white;
+  color: #fff !important;
+}
+
+.form-tabs-list {
+   @apply bg-[var(--zhep-green)] shadow-sm  ;
+}
+
+ .nav-link{
+   @apply !text-white ;
+}
+
+a:not(.desk-sidebar-item):hover{
+  @apply !bg-[#94D697];
+}
+
+.desk-sidebar-item:hover .sidebar-item-label,
+.desk-sidebar-item:hover svg {
+  @apply text-[var(--zhep-green-dark)];
+}
+
+.badge-link {
+  @apply text-[var(--zhep-green)]  hover:text-[var(--zhep-green-dark)] active:bg-[var(--zhep-green-dark)] ;
+}
+
+.desk-sidebar-item {
+  @apply bg-[var(--zhep-green)] ;
+}
+
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll !important;
+  }
+  
+  .form-page,
+  .layout-main-section,
+  .list-view-layout {
+    margin: 5px;
+    @apply rounded-md;
+  }
+}
+
+.sidebar-item-label {
+  @apply text-white font-medium;
+}
+
+.page-head h3 {
+  @apply text-white ;
+}
+
+.layout-side-section {
+  @apply !bg-white/85 backdrop-blur-sm rounded-lg shadow-md items-center ;
+}
+
+.disabled a {
+  @apply text-white;
+  color: #fff !important;
+}
+
+.form-tabs-list {
+  @apply shadow-sm backdrop-blur-sm;
+}
+
+
+.desk-sidebar-item .sidebar-menu {
+  @apply bg-white/90 backdrop-blur-sm rounded-lg shadow-md;
+}
+
+
+.desk-sidebar-item {
+  background: var(--zhep-green) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.desk-sidebar-item:hover {
+  background-color: var(--zhep-green-dark);
 }
